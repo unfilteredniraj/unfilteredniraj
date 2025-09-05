@@ -1,0 +1,138 @@
+<!DOCTYPE html>    
+<html lang="en">    
+<head>    
+  <meta charset="UTF-8">    
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+  <title>UnfilteredNiraj</title>    
+  <style>    
+    /* Reset & basic styling */    
+    * { box-sizing: border-box; margin:0; padding:0; }    
+    body {    
+      font-family: 'Arial', sans-serif;    
+      background: #000;   /* Black background */  
+      display: flex;    
+      flex-direction: column;    
+      align-items: center;    
+      justify-content: center;    
+      min-height: 100vh;    
+      color: #fff;   /* White text */   
+      padding: 20px;    
+    } 
+    h1 { 
+  margin-bottom: 50px; 
+  text-align: center; 
+  font-size: 36px;   /* Big heading on desktop */
+  font-weight: bold; /* Extra bold */
+}
+
+@media (max-width: 480px) {    
+  h1 { font-size: 22px; }  /* Smaller heading on mobile */  
+  textarea, input, button { font-size: 14px; padding:10px; }    
+}    
+
+    /* Form styling */    
+    form {    
+      background: rgba(255,255,255,0.05);    
+      padding: 20px;    
+      border-radius: 15px;    
+      display: flex;    
+      flex-direction: column;    
+      width: 100%;    
+      max-width: 400px;    
+      backdrop-filter: blur(5px);    
+    }    
+    textarea, input, button {    
+      margin-bottom: 15px;    
+      padding: 12px;    
+      border-radius: 10px;    
+      border: none;    
+      font-size: 16px;    
+      background: #121212;   /* DarkGrey input background */  
+      color: #fff;        /* White text inside */  
+    }    
+    textarea { height: 100px; resize: none; }    
+    button {    
+      background-color: #444;   /* Grey button */  
+      color: #fff;  
+      font-weight: bold;    
+      cursor: pointer;    
+      transition: 0.3s;    
+    }    
+    button:hover { background-color: #666; }  /* Lighter grey on hover */  
+
+    /* Message styling */  
+    #message {  
+      margin-top: 15px;  
+      font-weight: bold;  
+      text-align: center;  
+      transition: opacity 0.5s ease;  
+    }  
+
+    /* Footer */    
+    footer {
+  margin-top: 30px;
+  font-size: 12px;
+  text-align: center;
+  opacity: 0.4;
+}    
+
+    @media (max-width: 480px) {    
+      h1 { font-size: 24px; }    
+      textarea, input, button { font-size: 14px; padding:10px; }    
+    }  
+  </style>    
+</head>    
+<body>      
+
+  <h1>💭 Share Your Sarcastic Thoughts 💭</h1>      
+
+  <form id="quoteForm">    
+    <textarea id="quote" placeholder="Write your quote..." required></textarea>    
+    <input type="text" id="name" placeholder="Your username (optional)">    
+    <button type="submit">Send Quote</button>    
+  </form>    
+
+  <!-- Success or error message will show here -->
+  <p id="message"></p>
+
+  <footer>Made with ❤️ by Unfiltered | Niraj</footer>     
+
+  <script>    
+    const form = document.getElementById("quoteForm");    
+    const messageEl = document.getElementById("message");  
+    const sheetURL = "https://script.google.com/macros/s/AKfycbyYBMjEuaKUlZS50rpvPZEbXM_m-d3JyXQJTqxhH_ma-WUN3QHHXqLJLu_aZTjYL1Ts/exec"; // Replace with your Web App URL    
+    
+    form.addEventListener("submit", async e => {    
+      e.preventDefault();    
+      const quote = document.getElementById("quote").value;    
+      const name = document.getElementById("name").value;    
+
+      // Show loading message instantly
+      messageEl.style.color = "#00ffcc";
+      messageEl.innerText = "⏳ Submitting...";
+
+      try {    
+        const res = await fetch(sheetURL, {    
+          method: "POST",    
+          body: JSON.stringify({ name, quote })    
+        });    
+        const data = await res.json();    
+
+        if (data.status === "success") {  
+          messageEl.style.color = "#00ffcc";  
+          messageEl.innerText = "✅ Quote Submitted! Thankyou! ❤️";  
+          form.reset();  
+
+          // Fade out message after 3 seconds
+          setTimeout(() => { messageEl.style.opacity = "0"; }, 3000);  
+          setTimeout(() => { messageEl.innerText = ""; messageEl.style.opacity = "1"; }, 3500);  
+        }  
+      } catch(err) {    
+        messageEl.style.color = "red";  
+        messageEl.innerText = "❌ Error: " + err.message;  
+      }    
+    });    
+  </script>    
+
+</body>    
+</html>
